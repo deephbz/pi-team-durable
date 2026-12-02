@@ -52,7 +52,7 @@ test('model success followed by a failed tool and failed run releases both pages
 test('compaction before presentation releases the unseen page without ACK',async()=>{
  let f!:Awaited<ReturnType<typeof runtimeFixture>>,compacted=false;
  const remove={name:'compact-between-rounds',hooks:[
-  hook(CompactionTask,{beforeCompact:()=>({summary:'Previous work summarized without the Team page.'})}),
+  hook(CompactionTask,{beforeCompact:()=>({kind:'summary',summary:'Previous work summarized without the Team page.'})}),
   hook(GenerationTask,{afterTools:async()=>{
    if(compacted)return;compacted=true;
    await f.root.commit(tx=>tx.appendEntry(f.root.id,{kind:'ptb.test-continuation',model:[{role:'user',content:'Continue after context boundary.',timestamp:1000}]}),context);
